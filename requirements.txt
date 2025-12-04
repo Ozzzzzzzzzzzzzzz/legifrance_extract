@@ -1,0 +1,23 @@
+# Core dependencies
+requests>=2.31.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# Advanced features
+lxml>=4.9.0
+python-dateutil>=2.8.0
+
+# Performance and parallel processing
+urllib3>=2.0.0
+
+# Logging enhancements (optional but recommended)
+colorlog>=6.7.0
+
+# Data validation
+jsonschema>=4.17.0
+
+# Progress bars (optional)
+tqdm>=4.65.0
+
+# Environment management
+python-dotenv>=1.0.0

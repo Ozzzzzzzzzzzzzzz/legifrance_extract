@@ -1,0 +1,139 @@
+{
+  "api_settings": {
+    "base_url": "https://api.piste.gouv.fr/dila/legifrance-beta/lf-engine-app/",
+    "rate_limit": {
+      "requests_per_second": 2,
+      "batch_size": 100,
+      "retry_attempts": 3,
+      "retry_delay_seconds": 5
+    },
+    "timeout_seconds": 30
+  },
+  
+  "extraction_profiles": {
+    "full": {
+      "description": "Extract all available documents from all collections",
+      "collections": "all",
+      "filters": {},
+      "max_documents": null
+    },
+    
+    "recent": {
+      "description": "Extract documents from the last 30 days",
+      "collections": ["JORF", "LODA", "CIRC"],
+      "filters": {
+        "datePublication": {
+          "start": "30_days_ago",
+          "end": "today"
+        }
+      },
+      "max_documents": 1000
+    },
+    
+    "codes_only": {
+      "description": "Extract all legal codes",
+      "collections": ["CODE"],
+      "filters": {
+        "etatArticle": "VIGUEUR"
+      },
+      "max_documents": null
+    },
+    
+    "jurisprudence": {
+      "description": "Extract all court decisions",
+      "collections": ["CETAT", "JURI", "JUFI", "CONSTIT"],
+      "filters": {},
+      "max_documents": null
+    },
+    
+    "labor_law": {
+      "description": "Extract labor law related documents",
+      "collections": ["KALI", "ACCO"],
+      "filters": {},
+      "max_documents": null
+    }
+  },
+  
+  "export_formats": {
+    "json": {
+      "enabled": true,
+      "pretty_print": true,
+      "encoding": "utf-8"
+    },
+    "csv": {
+      "enabled": false,
+      "delimiter": ",",
+      "include_content": false
+    },
+    "xml": {
+      "enabled": false,
+      "root_element": "legifrance_data"
+    },
+    "sqlite": {
+      "enabled": false,
+      "database_name": "legifrance.db"
+    }
+  },
+  
+  "date_ranges": {
+    "2024": {
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    },
+    "2023": {
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+    },
+    "last_5_years": {
+      "start": "2019-01-01",
+      "end": "2024-12-31"
+    }
+  },
+  
+  "search_queries": {
+    "environmental_law": {
+      "query": "environnement climat écologie",
+      "collections": ["CODE", "LODA", "JORF"]
+    },
+    "digital_law": {
+      "query": "numérique données personnelles RGPD",
+      "collections": ["CNIL", "LODA", "JORF"]
+    },
+    "tax_law": {
+      "query": "fiscal impôt taxe",
+      "collections": ["CODE", "LODA", "JORF", "CETAT"]
+    }
+  },
+  
+  "field_mapping": {
+    "JORF": {
+      "id_fields": ["cid", "id", "nor"],
+      "title_field": "titre",
+      "date_field": "datePublication",
+      "content_fields": ["texte", "visas", "notices"]
+    },
+    "CODE": {
+      "id_fields": ["id", "cid"],
+      "title_field": "titre",
+      "date_field": "dateVersion",
+      "content_fields": ["articles", "sections"]
+    },
+    "LODA": {
+      "id_fields": ["id", "cid", "nor"],
+      "title_field": "titre",
+      "date_field": "datePublication",
+      "content_fields": ["texte", "articles"]
+    }
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "file": "legifrance_extraction.log",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "rotate": {
+      "when": "midnight",
+      "interval": 1,
+      "backup_count": 7
+    }
+  }
+}
